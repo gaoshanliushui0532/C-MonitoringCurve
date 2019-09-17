@@ -31,3 +31,14 @@ E:\12-VisualStudio\C#\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurv
 E:\12-VisualStudio\C#\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.csproj.CoreCompileInputs.cache
 E:\12-VisualStudio\C#\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.exe
 E:\12-VisualStudio\C#\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.pdb
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\bin\Debug\MonitoringCurve.exe.config
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\bin\Debug\MonitoringCurve.exe
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\bin\Debug\MonitoringCurve.pdb
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.csproj.AssemblyReference.cache
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.Form1.resources
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.Form2.resources
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.Properties.Resources.resources
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.csproj.GenerateResource.cache
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.csproj.CoreCompileInputs.cache
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.exe
+D:\VisualStudio\C-MonitoringCurve\MonitoringCurve\obj\Debug\MonitoringCurve.pdb

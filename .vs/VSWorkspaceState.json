@@ -1,6 +1,8 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\MonitoringCurve"
   ],
+  "SelectedNode": "\\MonitoringCurve\\Form1.cs",
   "PreviewInSolutionExplorer": false
 }

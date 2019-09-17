@@ -47,7 +47,7 @@ namespace MonitoringCurve
             cbxBandBate.Items.Add("56000");
             cbxBandBate.Items.Add("57600");
             cbxBandBate.Items.Add("115200");
-            cbxBandBate.SelectedIndex = 3;
+            cbxBandBate.SelectedIndex = 4; //默认值
 
             //列出停止位
             cbxStopBit.Items.Add("0");
@@ -90,12 +90,13 @@ namespace MonitoringCurve
             }
             catch (Exception)
             {
-                MessageBox.Show("yi没有找到可用串口！", "错误提示！");
+                MessageBox.Show("没有找到可用串口！", "错误提示！");
                 //continue;
             }
             if (comExistence)
             {
                 cbxCOMPort.SelectedIndex = 0;
+               // MessageBox.Show("串口未连接！", "错误提示！");
                 return;
             }
             else
@@ -165,8 +166,7 @@ namespace MonitoringCurve
 
         private void BtnOpenCom_Click(object sender, EventArgs e)
         {
-
-            if (isOpen == false)
+            if(!isOpen)
             {
                 if (!CheckPortSetting()) // 检查串口设置 
                 {
@@ -239,6 +239,11 @@ namespace MonitoringCurve
         private void Button1_Click(object sender, EventArgs e)
         {
             this.SendToBack();
+        }
+
+        private void cbxBandBate_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
