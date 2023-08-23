@@ -75,18 +75,20 @@ namespace MonitoringCurve
         private void BtnCheckCom_Click(object sender, EventArgs e)
         {
             bool comExistence = false; // 有可用串口标志位 
+            int Index = 0;
             cbxCOMPort.Items.Clear(); //清除所有串口标志位
             try
             {
                 string[] portList = System.IO.Ports.SerialPort.GetPortNames();
-                for (int i = 0; i < portList.Length; ++i)
+                for (Index = 0; Index < portList.Length; ++Index)
                 {
-                    string name = portList[i];
+                    string name = portList[Index];
 
                     cbxCOMPort.Items.Add(name);
-                }
-                comExistence = true;
 
+                }
+                if (Index > 0)
+                    comExistence = true;
             }
             catch (Exception)
             {
@@ -95,8 +97,8 @@ namespace MonitoringCurve
             }
             if (comExistence)
             {
-                cbxCOMPort.SelectedIndex = 0;
-               // MessageBox.Show("串口未连接！", "错误提示！");
+                cbxCOMPort.SelectedIndex = Index-1;
+                // MessageBox.Show("串口未连接！", "错误提示！");
                 return;
             }
             else

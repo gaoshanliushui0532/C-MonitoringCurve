@@ -11,6 +11,8 @@ using System.Windows.Forms.DataVisualization.Charting;
 using System.Threading;
 using System.IO.Ports;
 
+using System.Data.OleDb;
+
 namespace MonitoringCurve
 {
     public partial class Form1 : Form
@@ -19,7 +21,6 @@ namespace MonitoringCurve
         {
             InitializeComponent();
         }
-        
         // Form serialForm = new Form2();//实体化一个Form类
         private Form serialForm = null; //定义子窗口对象
 
@@ -31,14 +32,20 @@ namespace MonitoringCurve
         int i = 0;      //显示数据表中的数据行数
         bool bSerialDataReceiveSucess = false;
 
-
+        private static string connStr = @"Provider= Microsoft.Ace.OLEDB.12.0;Data Source = D:\VisualStudio\C-MonitoringCurve\C-MonitoringCurve\MonitoringCurve\MainData.accdb"; // 连接字符串
         private void Form1_Load(object sender, EventArgs e)
-        {            
+        {
             // #region 折线图
             // 设置显示范围      
 
+           // OleDbConnection tempconn = new OleDbConnection(connStr); //建立连接：
+            //OleDbCommand cmd = new OleDbCommand(sql, tempconn); //使用OleDbCommand类来执行Sql语句
+            //tempconn.Open();
+            //cmd.ExecuteNonQuery();
+
             chart1.DataSource = dt;//绑定数据
             // 设置曲线的样式
+            chart1.Series["Series0"].ChartType = SeriesChartType.Line;//设置图表类型
             chart1.Series["Series1"].ChartType = SeriesChartType.Line;//设置图表类型
             chart1.Series["Series2"].ChartType = SeriesChartType.Line;//设置图表类型
             chart1.Series["Series3"].ChartType = SeriesChartType.Line;//设置图表类型
@@ -52,7 +59,10 @@ namespace MonitoringCurve
             chart1.Series["Series11"].ChartType = SeriesChartType.Line;//设置图表类型
             chart1.Series["Series12"].ChartType = SeriesChartType.Line;//设置图表类型
             chart1.Series["Series13"].ChartType = SeriesChartType.Line;//设置图表类型
+            chart1.Series["Series14"].ChartType = SeriesChartType.Line;//设置图表类型
+            chart1.Series["Series15"].ChartType = SeriesChartType.Line;//设置图表类型
 
+            chart1.Series["Series0"].IsValueShownAsLabel = false;//显示数据点的值
             chart1.Series["Series1"].IsValueShownAsLabel = false;//显示数据点的值
             chart1.Series["Series2"].IsValueShownAsLabel = false;//显示数据点的值
             chart1.Series["Series3"].IsValueShownAsLabel = false;//显示数据点的值
@@ -66,8 +76,10 @@ namespace MonitoringCurve
             chart1.Series["Series11"].IsValueShownAsLabel = false;//显示数据点的值
             chart1.Series["Series12"].IsValueShownAsLabel = false;//显示数据点的值
             chart1.Series["Series13"].IsValueShownAsLabel = false;//显示数据点的值
+            chart1.Series["Series14"].IsValueShownAsLabel = false;//显示数据点的值
+            chart1.Series["Series15"].IsValueShownAsLabel = false;//显示数据点的值
             //使能线条
-            //chart1.Series["Series0"].Enabled = true;
+            chart1.Series["Series0"].Enabled = true;
             chart1.Series["Series1"].Enabled = true;
             chart1.Series["Series2"].Enabled = true;
             chart1.Series["Series3"].Enabled = true;
@@ -81,6 +93,8 @@ namespace MonitoringCurve
             chart1.Series["Series11"].Enabled = true;
             chart1.Series["Series12"].Enabled = true;
             chart1.Series["Series13"].Enabled = true;
+            chart1.Series["Series14"].Enabled = true;
+            chart1.Series["Series15"].Enabled = true;
             // 线的颜色：红色
             chart1.Series["Series1"].Color = System.Drawing.Color.Red;
             chart1.Series["Series2"].Color = System.Drawing.Color.Blue;
@@ -91,20 +105,25 @@ namespace MonitoringCurve
             chart1.Series["Series1"].BorderWidth = 2;
             chart1.Series["Series2"].BorderWidth = 2;
             // 图示上的文字
+            chart1.Series["Series0"].LegendText = "设置温度";
             chart1.Series["Series1"].LegendText = "烤箱温度";
-            chart1.Series["Series2"].LegendText = "探针温度";
-            chart1.Series["Series3"].LegendText = "腔体温度";
-            chart1.Series["Series4"].LegendText = "水流量";
-            chart1.Series["Series5"].LegendText = "备用";
-            chart1.Series["Series6"].LegendText = "备用";
-            chart1.Series["Series7"].LegendText = "备用";
-            chart1.Series["Series8"].LegendText = "备用";
-            chart1.Series["Series9"].LegendText = "蒸汽NTC";
-            chart1.Series["Series10"].LegendText = "备用";
-            chart1.Series["Series11"].LegendText = "加热时间";
-            chart1.Series["Series12"].LegendText = "设置温度";
-            chart1.Series["Series13"].LegendText = "备用";
+            chart1.Series["Series2"].LegendText = "探针设定温度";
+            chart1.Series["Series3"].LegendText = "探针温度";
+            chart1.Series["Series4"].LegendText = "蒸汽NTC值";
+            chart1.Series["Series5"].LegendText = "运行状态2";
+            chart1.Series["Series6"].LegendText = "运行状态3";
+            chart1.Series["Series7"].LegendText = "运行状态4";
+            chart1.Series["Series8"].LegendText = "控制方式";
+            chart1.Series["Series9"].LegendText = "继电器1";
+            chart1.Series["Series10"].LegendText = "开停状态";
+            chart1.Series["Series11"].LegendText = "工作模式";
+            chart1.Series["Series12"].LegendText = "运行状态5";
+            chart1.Series["Series13"].LegendText = "加热时间";
+            chart1.Series["Series14"].LegendText = "设定时间";
+            chart1.Series["Series15"].LegendText = "蒸汽发生器水量";
 
+
+            chart1.Series["Series0"].MarkerStyle = MarkerStyle.Circle; //线条上的数据点标志类型
             chart1.Series["Series1"].MarkerStyle = MarkerStyle.Circle; //线条上的数据点标志类型
             chart1.Series["Series2"].MarkerStyle = MarkerStyle.Circle; //线条上的数据点标志类型
             chart1.Series["Series3"].MarkerStyle = MarkerStyle.Circle; //线条上的数据点标志类型
@@ -118,6 +137,8 @@ namespace MonitoringCurve
             chart1.Series["Series11"].MarkerStyle = MarkerStyle.Circle; //线条上的数据点标志类型
             chart1.Series["Series12"].MarkerStyle = MarkerStyle.Circle; //线条上的数据点标志类型
             chart1.Series["Series13"].MarkerStyle = MarkerStyle.Circle; //线条上的数据点标志类型
+            chart1.Series["Series14"].MarkerStyle = MarkerStyle.Circle; //线条上的数据点标志类型
+            chart1.Series["Series15"].MarkerStyle = MarkerStyle.Circle; //线条上的数据点标志类型
 
             //X轴设置
             // chart1.ChartAreas["ChartArea1"].AxisX.Title = "时间";//X轴标题
@@ -174,6 +195,8 @@ namespace MonitoringCurve
             dt.Columns.Add("YData11", System.Type.GetType("System.String"));
             dt.Columns.Add("YData12", System.Type.GetType("System.String"));
             dt.Columns.Add("YData13", System.Type.GetType("System.String"));
+            dt.Columns.Add("YData14", System.Type.GetType("System.String"));
+            dt.Columns.Add("YData15", System.Type.GetType("System.String"));
 
         }
         
@@ -196,7 +219,7 @@ namespace MonitoringCurve
 
         private void Timer1_Tick(object sender, EventArgs e)
         {
-            Int32  nTemp;
+            double  nTemp;
             /*
             //判断校验和
             int nSum = 0;
@@ -215,21 +238,26 @@ namespace MonitoringCurve
 
             DataRow dr = dt.NewRow();
             dr["XTime"] = DateTime.Now.ToString("hh:mm:ss:ffff");
-            nTemp = Form2.CommReceivedData[13] + (Form2.CommReceivedData[14] << 8);
+            nTemp = Form2.CommReceivedData[14] + (Form2.CommReceivedData[13] << 8);  //烤箱设置温度
             dr["YData0"] = nTemp;// random.Next(0, 100);
-            nTemp = Form2.CommReceivedData[15] + (Form2.CommReceivedData[16] << 8);
+            nTemp = (double)Form2.CommReceivedData[16] + ((Form2.CommReceivedData[15] << 8));  //烤箱温度
             dr["YData1"] = nTemp / 10;// random.Next(0, 100);
-            dr["YData2"] = Form2.CommReceivedData[25];  // random.Next(0, 90);
-            dr["YData3"] = Form2.CommReceivedData[31];  // random.Next(0, 100);
-            dr["YData4"] = Form2.CommReceivedData[33];  // random.Next(0, 100);
-            dr["YData5"] = Form2.CommReceivedData[23];  // 继电器
-            dr["YData6"] = Form2.CommReceivedData[6];
-            dr["YData7"] = Form2.CommReceivedData[7]; 
-            dr["YData8"] = Form2.CommReceivedData[8];
-            dr["YData9"] = (Form2.CommReceivedData[21] + (Form2.CommReceivedData[22] << 8)) / 10; 
-            dr["YData10"] = Form2.CommReceivedData[34];
-            dr["YData11"] = (Form2.CommReceivedData[11] + (Form2.CommReceivedData[12] << 8)) ;
-            dr["YData12"] = (Form2.CommReceivedData[17] + (Form2.CommReceivedData[18] << 8))/10;
+            dr["YData2"] = (double)(Form2.CommReceivedData[18] + (Form2.CommReceivedData[17] << 8))/10 ; //探针设定温度
+            dr["YData3"] = (double)(Form2.CommReceivedData[20] + (Form2.CommReceivedData[19] << 8)) / 10; //探针温度
+            dr["YData4"] = (double)(Form2.CommReceivedData[22] + ((Form2.CommReceivedData[21] << 8))) / 10;  // 蒸汽NTC值
+            dr["YData5"] = Form2.CommReceivedData[24] ;  // 运行状态2
+            dr["YData6"] = Form2.CommReceivedData[25];  // 运行状态3
+            dr["YData7"] = Form2.CommReceivedData[26];  // 运行状态4
+            dr["YData8"] = Form2.CommReceivedData[8];   // 控制方式
+           // dr["YData8"] = Form2.CommReceivedData[33];  // random.Next(0, 100);
+            dr["YData9"] = Form2.CommReceivedData[23];  // 继电器状态
+            dr["YData10"] = Form2.CommReceivedData[6]; // 开停状态 
+            dr["YData11"] = Form2.CommReceivedData[7]; // 工作模式
+            dr["YData12"] = Form2.CommReceivedData[33]; // 运行状态5
+            dr["YData13"] = (double)(Form2.CommReceivedData[10] + (Form2.CommReceivedData[9] << 8))/10;// // 设定时间
+            dr["YData14"] = (double)((Form2.CommReceivedData[12] + (Form2.CommReceivedData[11] << 8))) / 10;// 剩余运行时间 (double)(Form2.CommReceivedData[10]  + (Form2.CommReceivedData[9] << 8)) ;  // 设定时间
+            dr["YData15"] = (double)(Form2.CommReceivedData[28] + (Form2.CommReceivedData[27] << 8))/100;// 蒸汽发生器水量            
+
             dt.Rows.Add(dr);
 
             if (dt.Rows.Count >= 1)
@@ -239,29 +267,46 @@ namespace MonitoringCurve
                 chart1.Series[1].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData1"].ToString())); 
                 chart1.Series[2].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData2"].ToString()));
                 chart1.Series[3].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData3"].ToString()));
-                chart1.Series[12].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData4"].ToString()));
-                chart1.Series[11].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData5"].ToString()));
+                chart1.Series[4].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData4"].ToString()));
+                chart1.Series[5].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData5"].ToString()));
                 chart1.Series[6].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData6"].ToString()));
                 chart1.Series[7].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData7"].ToString()));
                 chart1.Series[8].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData8"].ToString()));
                 chart1.Series[9].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData9"].ToString()));
                 chart1.Series[10].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData10"].ToString()));
-                chart1.Series[5].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData11"].ToString()));
-                chart1.Series[4].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData12"].ToString()));
-               // chart1.Series[Series]
-              //  chart1.Series[13].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData13"].ToString()));               
+                chart1.Series[11].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData11"].ToString()));
+                chart1.Series[12].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData12"].ToString()));
+                chart1.Series[13].Points.AddXY(DateTime.Now.ToOADate(),Convert.ToDouble(dt.Rows[i]["YData13"].ToString()));
+                chart1.Series[14].Points.AddXY(DateTime.Now.ToOADate(), Convert.ToDouble(dt.Rows[i]["YData14"].ToString()));
+                chart1.Series[15].Points.AddXY(DateTime.Now.ToOADate(), Convert.ToDouble(dt.Rows[i]["YData15"].ToString()));
             }
 
-            textBox1.Text = dt.Rows[i]["YData1"].ToString();
-            textBox2.Text = dt.Rows[i]["YData0"].ToString();
-            textBox8.Text = dt.Rows[i]["YData11"].ToString();
-            textBox7.Text = dt.Rows[i]["YData12"].ToString();
-            textBox6.Text = dt.Rows[i]["YData9"].ToString();
+            textBox1.Text = dt.Rows[i]["YData1"].ToString(); // 烤箱温度
+            textBox2.Text = dt.Rows[i]["YData0"].ToString(); // 烤箱设置温度
+            textBox10.Text = dt.Rows[i]["YData11"].ToString(); //工作模式 
+            textBox8.Text = dt.Rows[i]["YData13"].ToString(); //控制时间
+            textBox7.Text = dt.Rows[i]["YData2"].ToString(); //探针设置温度
+            textBox6.Text = dt.Rows[i]["YData4"].ToString();  //蒸汽ntc
+            textBox3.Text = dt.Rows[i]["YData3"].ToString();  //探针温度
+            textBox28.Text = dt.Rows[i]["YData8"].ToString();  //控制方式
+            textBox22.Text = dt.Rows[i]["YData9"].ToString();  //继电器状态
+            textBox24.Text = dt.Rows[i]["YData5"].ToString();  //运行状态2
+            textBox21.Text = dt.Rows[i]["YData6"].ToString();  //运行状态3
+            textBox25.Text = dt.Rows[i]["YData7"].ToString();  //运行状态4
+            textBox23.Text = dt.Rows[i]["YData12"].ToString();  //运行状态5
+            textBox9.Text = dt.Rows[i]["YData14"].ToString();  //设定时间
+            textBox5.Text = dt.Rows[i]["YData15"].ToString();  //蒸汽发生器水量
+            nTemp = Form2.CommReceivedData[30] + Form2.CommReceivedData[31] + Form2.CommReceivedData[32];  //故障
+            textBox26.Text = nTemp.ToString();
+
 
             if (DateTime.Now.ToOADate() > endTime.ToOADate())
             {
-                endTime = endTime.AddSeconds(500);//延长X时间轴
-                startTime = DateTime.Now.AddSeconds(-1);
+               // endTime = endTime.AddSeconds(600);//延长X时间轴
+               // startTime = DateTime.Now.AddSeconds(-1);
+
+                endTime = DateTime.Now.AddSeconds(1);//延长X时间轴
+                startTime = endTime.AddSeconds(-600);
 
                 chart1.ChartAreas["ChartArea1"].AxisX.Minimum = startTime.ToOADate();
                 chart1.ChartAreas["ChartArea1"].AxisX.Maximum = endTime.ToOADate();
@@ -270,23 +315,35 @@ namespace MonitoringCurve
                 chart1.ChartAreas["ChartArea1"].AxisX.LabelStyle.Format = "hh:mm:ss";
                 //chartArea.AxisX.Enabled = true;
             }
+            else
+            {
+                 endTime = endTime.AddSeconds(600);//延长X时间轴
+                 startTime = DateTime.Now.AddSeconds(-1);
+
+                chart1.ChartAreas["ChartArea1"].AxisX.Minimum = startTime.ToOADate();
+                chart1.ChartAreas["ChartArea1"].AxisX.Maximum = endTime.ToOADate();
+                TimeSpan jianGe = endTime - startTime;
+                chart1.ChartAreas["ChartArea1"].AxisX.Interval = jianGe.TotalSeconds / 10;
+                chart1.ChartAreas["ChartArea1"].AxisX.LabelStyle.Format = "hh:mm:ss";
+
+            }
 
         }
 
         private void Button1_Click(object sender, EventArgs e)
         {
-            if(chart1.Series["Series2"].Enabled == true)
-                chart1.Series["Series2"].Enabled = false;
+            if(chart1.Series["Series1"].Enabled == true)
+                chart1.Series["Series1"].Enabled = false;
             else
-                chart1.Series["Series2"].Enabled = true;
+                chart1.Series["Series1"].Enabled = true;
         }
 
         private void Button2_Click(object sender, EventArgs e)
         {
-            if (chart1.Series["Series1"].Enabled == true)
-                chart1.Series["Series1"].Enabled = false;
+            if (chart1.Series["Series0"].Enabled == true)
+                chart1.Series["Series0"].Enabled = false;
             else
-                chart1.Series["Series1"].Enabled = true;
+                chart1.Series["Series0"].Enabled = true;
         }
 
         private void ToolStripButton1_Click(object sender, EventArgs e)
@@ -418,8 +475,8 @@ namespace MonitoringCurve
         {
             lbxReceData.Items.Clear();
         }
-#if false
-        /**********************************************************
+#if true
+         /**********************************************************
             * Copyright (c) Haier Technologies Co., Ltd. 2017. All rights reserved.
             * File name：main.c
             * Description：CRC校验采用基于modbus协议的CRC16算法，多项式为8005，初始值为0。以下为代码：
@@ -430,7 +487,7 @@ namespace MonitoringCurve
             *	Date				修改人				修改说明
             * 2017-07-08			XFF			 			完成基本功能
             ***********************************/
-        const  UInt16 CRC16_ITU_R_Map00[256] =
+        UInt16[] CRC16_ITU_R_Map00 = new UInt16[256] 
         {
                 0x0000, 0x8911, 0x1223, 0x9B32, 0x2446, 0xAD57, 0x3665, 0xBF74,
                 0x488C, 0xC19D, 0x5AAF, 0xD3BE, 0x6CCA, 0xE5DB, 0x7EE9, 0xF7F8,
@@ -466,47 +523,27 @@ namespace MonitoringCurve
                 0xC77B, 0x4E6A, 0xD558, 0x5C49, 0xE33D, 0x6A2C, 0xF11E, 0x780F
            };
 
-            /***********************************************************
-            ;  Function   : U16 Crc16_UtilByte(U16 Crc_Value,U8 i_Data)
-            ;  Description: 主程序入口
-            ;  Call Method：Crc16_UtilByte(Crc_Value, i_Data)
-            ;  Parameter  ：Input：Output：return etc：		
-            ;  Modify     ：无
-            ;  Others     : 实现方法等;  
-            ************************************************************/
-        UInt16 Crc16_UtilByte(UInt16 Crc_Value, UInt16 i_Data)
-        {
-            UInt16 temp;
-            temp = (uchar) (Crc_Value >> 8);
-            Crc_Value <<= 8;
-            Crc_Value ^= CRC16_ITU_R_Map00[temp ^ i_Data];
-
-            Crc_Value ^= 0xffff;
-        }
-
         /***********************************************************
-        ;  Function   : U16 Crc16_Util(U16 Crc_Value, U8  *Buffer, U16 i_Len)
+        ;  Function   : U16 Crc16_UtilByte(U16 Crc_Value,U8 i_Data)
         ;  Description: 主程序入口
-        ;  Call Method：Crc16_Util(Crc_Value,  *Buffer, i_Len)
-        ;  Parameter  ：Input：Crc_Value *Buffer i_Len 
-                        Output：crc校验结果整型		
+        ;  Call Method：Crc16_UtilByte(Crc_Value, i_Data)
+        ;  Parameter  ：Input：Output：return etc：		
         ;  Modify     ：无
         ;  Others     : 实现方法等;  
         ************************************************************/
-        UInt16 Crc16_GetCrcValue(UInt16 Crc_Value, byte  *Buffer, UInt16 i_Len)
+        private ushort Crc16_UtilByte(ushort Crc_Value, ushort i_Data, byte i_Len)
         {
-
-            //校验采用 CRC16 1021多项式，低字节在前，初始值和异域值均为 0xFFFF。 具体实现方式
             byte temp;
-            while (i_Len--)
-            {
-                temp = (byte) (Crc_Value >> 8);
-                Crc_Value <<= 8;
-                Crc_Value ^= CRC16_ITU_R_Map00[temp ^ *Buffer++];
-            }
-            Crc_Value ^= 0xffff;
+
+            temp = (byte)(Crc_Value >> 8);
+            Crc_Value <<= 8;
+            Crc_Value ^= CRC16_ITU_R_Map00[temp ^ i_Data];
+
+            if(i_Len == 0)
+                Crc_Value ^= 0xffff;
             return Crc_Value;
         }
+
 #endif
         public void SerialDataReceivedEvent()
         {
@@ -520,6 +557,7 @@ namespace MonitoringCurve
             //this.Invoke是跨线程访问方法
             this.Invoke((EventHandler)(delegate
             {
+#if false
                 if (rbnHex.Checked == false)
                 {
                     CommonRes.serialPort1.ReadTimeout = 100000;
@@ -527,6 +565,7 @@ namespace MonitoringCurve
 
                 }
                 else
+#endif
                 {
                     Byte[] ReceivedData = new Byte[CommonRes.serialPort1.BytesToRead]; // 创建接收字节数组 
                     CommonRes.serialPort1.Read(ReceivedData, 0, ReceivedData.Length); // 读取所接受字节的数据 
@@ -534,24 +573,36 @@ namespace MonitoringCurve
 
                     int DataLength;
                     DataLength = ReceivedData.Length;
-                    if (DataLength < 20)
+                    if (DataLength < 35)
                         return;
                     if (DataLength > 40)
                         DataLength = 40;
-                    if ((ReceivedData[0] != 0xfa) || (ReceivedData[1] != 0xaf))
+                    if ((ReceivedData[0] != 0xfa) || (ReceivedData[1] != 0xaf) || 
+                        ((ReceivedData[4]+4) > DataLength)|| (ReceivedData[DataLength -2] != 0xfa))
                     {
                         return;
                     }
+                    // 计算校验和
+                    UInt16 Crc_Value = 0xffff;
+                    for (byte i = 2; i < (ReceivedData[4] + 2); i++)
+                    {
+                        Crc_Value = Crc16_UtilByte(Crc_Value, ReceivedData[i], (byte)(ReceivedData[4]+1-i));
+                    }
+                    ReceivedData[ReceivedData[4] + 3] = (byte)((Crc_Value & 0xFF00) >> 8);
+                    ReceivedData[ReceivedData[4] + 2] = (byte)(Crc_Value & 0x00ff);
+
                     for (int i = 0; i < DataLength; i++)
                     {
                         RecvDataText += ReceivedData[i].ToString("X2") + " ";
                         //label1.Text += ReceivedData[i].ToString("X2") + " "; 
                         Form2.CommReceivedData[i] = ReceivedData[i];
                         //this.dataGridView1.Name. = 
+                       
                     }
                     //判断校验和
                     //label1.Text = ;
-                    label1.Text = "RX：" + RecvDataText;
+                    label1.Text = "RX：" + RecvDataText +  DateTime.Now.ToString("HH:mm:ss:fff");
+
                     /*
                     int nSum = 0;
                     int ii = 0;
@@ -587,10 +638,6 @@ namespace MonitoringCurve
 
             groupBox4.Width = tabControl1.Width * 80 / 100 + 10;
 
-            groupBox2.Height = tabControl1.Height * 13 / 100;
-            groupBox2.Top = tabControl1.Height * 80 / 100 + 10;
-
-            groupBox2.Width = tabControl1.Width * 15 / 100 + 10;
         }
 
         private void TabControl1_SizeChanged(object sender, EventArgs e)
@@ -600,10 +647,6 @@ namespace MonitoringCurve
             groupBox4.Top = tabControl1.Height * 80 / 100 + 10;
             groupBox4.Width = tabControl1.Width * 80 / 100 + 10;
 
-            groupBox2.Height = tabControl1.Height * 13 / 100;
-            groupBox2.Top = tabControl1.Height * 80 / 100 + 10;
-
-            groupBox2.Width = tabControl1.Width * 15 / 100 + 10;
         }
 
         private void DataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -619,7 +662,7 @@ namespace MonitoringCurve
         private void button21_Click(object sender, EventArgs e)
         {
             //string[] strArr = textBox20.Text.Trim().Split(' ');
-            string Str = "FA AF 02 01 18 02 03 00 00 00 00 C8 00 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 FA FB";
+            string Str = "FA AF 02 01 18 02 03 00 00 00 00 00 C8 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 FA FB";
             label2.Text = Str;
             string[] strArr = label2.Text.Trim().Split(' ');
 
@@ -627,10 +670,11 @@ namespace MonitoringCurve
             strArr[7] = SetMode.ToString("X2");
 
             UInt16 SetTime = Convert.ToUInt16(textBox18.Text);
-            strArr[9] = SetTime.ToString("X2");
+            strArr[10] = SetTime.ToString("X2");
 
             UInt16 SetTmp = Convert.ToUInt16(textBox20.Text);
-            strArr[11] = SetTmp.ToString("X2");
+            strArr[12] = SetTmp.ToString("X2");
+            //strArr[11] = // SetTmp.ToString("X2");
 
             Str = null;
             byte[] data = new byte[strArr.Length];
@@ -640,11 +684,20 @@ namespace MonitoringCurve
                 data[i] = Convert.ToByte(strArr[i], 16);
                 Str += data[i].ToString("X2") + " ";
             }
-            label2.Text = Str;
             // data[12] = data[12].ToString("X2");
+            //计算校验和 
+            UInt16 Crc_Value = 0xffff;
+            for (Byte i = 2; i < (data[4] + 2); i++)
+            {
+                Crc_Value = Crc16_UtilByte(Crc_Value, data[i], (byte)(data[4]+1 - i ));
+            }
+            data[data[4] + 2] = (byte)((Crc_Value & 0xFF00) >> 8);
+            data[data[4] + 3] = (byte)(Crc_Value & 0x00ff);
             try
             {
                 CommonRes.serialPort1.Write(data, 0, data.Length);  // 发送串口数据 
+
+                label2.Text = Str;
             }
             catch
             {
@@ -660,6 +713,17 @@ namespace MonitoringCurve
             label2.Text = Str;
             string[] strArr = label2.Text.Trim().Split(' ');
 
+            UInt16 SetMode = Convert.ToUInt16(textBox17.Text);
+            strArr[7] = SetMode.ToString("X2");
+
+            UInt16 SetTime = Convert.ToUInt16(textBox18.Text);
+            strArr[9] = SetTime.ToString("X2");
+
+            UInt16 SetTmp = Convert.ToUInt16(textBox20.Text);
+            strArr[12] = SetTmp.ToString("X2");
+
+            UInt16 SetOnOffState = Convert.ToUInt16(textBox13.Text);
+            strArr[6] = SetOnOffState.ToString("X2");
             if (button22.BackColor == Color.Red)
             {
                 strArr[6] = "1";
@@ -681,6 +745,16 @@ namespace MonitoringCurve
                 Str += data[i].ToString("X2") + " ";
             }
             label2.Text = Str;
+            //计算校验和 
+            UInt16 Crc_Value = 0xffff;
+            for (int i = 2; i < (data[4] + 2); i++)
+            {
+                Crc_Value = Crc16_UtilByte(Crc_Value, data[i], (byte)(data[4] +1- i));
+
+            }
+            data[data[4] + 3] = (byte)((Crc_Value & 0xFF00) >> 8);
+            data[data[4] + 2] = (byte)(Crc_Value & 0x00ff);
+
             // data[12] = data[12].ToString("X2");
             try
             {
@@ -692,6 +766,383 @@ namespace MonitoringCurve
                 MessageBox.Show("串口未打开！", "错误提示！");
                 return;
             }
+        }
+
+        private void chart1_Click(object sender, EventArgs e)
+        {
+            chart1.Series["Series15"].IsValueShownAsLabel = true;//显示数据点的值
+           // chart1.Series["Series15"].ChartArea.a
+            this.chart1.ChartAreas["ChartArea1"].AxisX.LabelStyle.IsEndLabelVisible = true;//最后一个标签点显示
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+
+            if (chart1.Series["Series4"].Enabled == true)
+                chart1.Series["Series4"].Enabled = false;
+            else
+                chart1.Series["Series4"].Enabled = true;
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series3"].Enabled == true)
+                chart1.Series["Series3"].Enabled = false;
+            else
+                chart1.Series["Series3"].Enabled = true;
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series2"].Enabled == true)
+                chart1.Series["Series2"].Enabled = false;
+            else
+                chart1.Series["Series2"].Enabled = true;
+
+        }
+
+        private void button24_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series9"].Enabled == true)
+                chart1.Series["Series9"].Enabled = false;
+            else
+                chart1.Series["Series9"].Enabled = true;
+        }
+
+        private void button10_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series11"].Enabled == true)
+                chart1.Series["Series11"].Enabled = false;
+            else
+                chart1.Series["Series11"].Enabled = true;
+
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series13"].Enabled == true)
+                chart1.Series["Series13"].Enabled = false;
+            else
+                chart1.Series["Series13"].Enabled = true;
+        }
+
+        private void button26_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series5"].Enabled == true)
+                chart1.Series["Series5"].Enabled = false;
+            else
+                chart1.Series["Series5"].Enabled = true;
+        }
+
+        private void button23_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series6"].Enabled == true)
+                chart1.Series["Series6"].Enabled = false;
+            else
+                chart1.Series["Series6"].Enabled = true;
+        }
+
+        private void button25_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series12"].Enabled == true)
+                chart1.Series["Series12"].Enabled = false;
+            else
+                chart1.Series["Series12"].Enabled = true;
+        }
+
+        private void button9_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series14"].Enabled == true)
+                chart1.Series["Series14"].Enabled = false;
+            else
+                chart1.Series["Series14"].Enabled = true;
+
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series15"].Enabled == true)
+                chart1.Series["Series15"].Enabled = false;
+            else
+                chart1.Series["Series15"].Enabled = true;
+        }
+
+        private void button27_Click(object sender, EventArgs e)
+        {
+
+            if (chart1.Series["Series7"].Enabled == true)
+                chart1.Series["Series7"].Enabled = false;
+            else
+                chart1.Series["Series7"].Enabled = true;
+        }
+
+        private void 计算器ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            System.Diagnostics.Process.Start("calc.exe");
+        }
+
+        private void cRC校验ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            tabControl1.SelectedTab = tabPage5;
+            /*
+            Form CrcForm = new Form3();//实体化一个Form类
+            // this.ShowInTaskbar = true;
+
+            if (CrcForm == null || CrcForm.IsDisposed)
+            {
+                CrcForm = new Form3();
+            }
+            // serialForm.MdiParent = this; //建立父子关系
+
+            CrcForm.Show(); //显示子窗口
+            CrcForm.Focus();  //子窗口获得焦点
+            CrcForm.ShowInTaskbar = true; */
+        }
+
+        private void button30_Click(object sender, EventArgs e)
+        {
+            if (textBox27.Text == "")
+                return;
+
+            string[] strArr = textBox27.Text.Trim().Split(' ');
+
+            string Str = null;
+            byte[] data = new byte[strArr.Length];
+            //逐个字符变为16进制字节数据
+            for (int i = 0; i < strArr.Length; i++)
+            {
+                data[i] = Convert.ToByte(strArr[i], 16);
+            }
+            // data[12] = data[12].ToString("X2");
+            //计算校验和 
+            UInt16 Crc_Value = 0xffff;
+            for (Byte i = 2; i < (data[4] + 5); i++)
+            {
+                Crc_Value = Crc16_UtilByte(Crc_Value, data[i], (byte)(data[4] + 4 - i));
+            }
+            data[data[4] + 6] = (byte)((Crc_Value & 0xFF00) >> 8);
+            data[data[4] + 5] = (byte)(Crc_Value & 0x00ff);
+
+            for (int i = 0; i < (data[4] + 9); i++)
+            {
+                Str += data[i].ToString("X2") + " ";
+            }
+
+            textBox27.Text = Str;
+        }
+
+        private void button31_Click(object sender, EventArgs e)
+        {
+            //string[] strArr = textBox20.Text.Trim().Split(' ');
+            // string Str = "FA AF 02 01 18 02 03 00 00 00 00 C8 00 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 FA FB";
+            // textBox1.Text = Str;
+            if (textBox27.Text == "")
+                return;
+
+            string[] strArr = textBox27.Text.Trim().Split(' ');
+
+
+            string Str = null;
+            byte[] data = new byte[strArr.Length];
+            //逐个字符变为16进制字节数据
+            for (int i = 0; i < strArr.Length; i++)
+            {
+                data[i] = Convert.ToByte(strArr[i], 16);
+            }
+            // data[12] = data[12].ToString("X2");
+            //计算校验和 
+            UInt16 Crc_Value = 0xffff;
+            for (Byte i = 2; i < (data[4] + 2); i++)
+            {
+                Crc_Value = Crc16_UtilByte(Crc_Value, data[i], (byte)(data[4] + 1 - i));
+            }
+            data[data[4] + 2] = (byte)((Crc_Value & 0xFF00) >> 8);
+            data[data[4] + 3] = (byte)(Crc_Value & 0x00ff);
+            data[data[4] + 4] = (byte)(0xf4);
+            data[data[4] + 5] = (byte)(0xf5);
+            for (int i = 0; i < (data[4] + 6); i++)
+            {
+                Str += data[i].ToString("X2") + " ";
+            }
+
+            textBox27.Text = Str;
+        }
+
+        private void button29_Click(object sender, EventArgs e)
+        {
+            if (textBox27.Text == "")
+                return;
+
+            string[] strArr = textBox27.Text.Trim().Split(' ');
+
+            string Str = null;
+            byte[] data = new byte[strArr.Length];
+            //逐个字符变为16进制字节数据
+            for (int i = 0; i < strArr.Length; i++)
+            {
+                data[i] = Convert.ToByte(strArr[i], 16);
+            }
+            // data[12] = data[12].ToString("X2");
+            //计算校验和 
+            UInt16 Crc_Value = 0;
+            for (Byte i = 2; i < (data[4] + 5); i++)
+            {
+                Crc_Value += data[i];
+            }
+            data[data[4] + 5] = (byte)((Crc_Value & 0xFF00) >> 8);
+            data[data[4] + 6] = (byte)(Crc_Value & 0x00ff);
+
+            for (int i = 0; i < (data[4] + 9); i++)
+            {
+                Str += data[i].ToString("X2") + " ";
+            }
+
+            textBox27.Text = Str;
+        }
+
+        private void tabPage5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chart1_MouseDown(object sender, MouseEventArgs e)
+        {
+            double YValue = chart1.ChartAreas["ChartArea1"].AxisY.PixelPositionToValue(e.Y);
+            double XValue = chart1.ChartAreas["ChartArea1"].AxisX.PixelPositionToValue(e.X);
+            // chart1.Series["Series15"].ChartArea.a
+           if(YValue > chart1.ChartAreas["ChartArea1"].AxisY.Maximum)
+            {
+                YValue = chart1.ChartAreas["ChartArea1"].AxisY.Maximum;
+            }
+           else if(YValue < chart1.ChartAreas["ChartArea1"].AxisY.Minimum)
+            {
+                YValue = chart1.ChartAreas["ChartArea1"].AxisY.Minimum;
+            }
+            chart1.ChartAreas["ChartArea1"].CursorY.Position = YValue;
+            chart1.ChartAreas["ChartArea1"].CursorX.Position = XValue;
+
+            //chart1.ChartAreas["ChartArea1"].CursorY.Position.
+           // chart1.Series["Series1"].IsValueShownAsLabel = true;//显示数据点的值
+            //chart1.Series["Series1"].Label = Convert.ToString(YValue);//显示数据点的值
+            //chart1.Series["Series1"].SmartLabelStyle. = Convert.ToString(YValue);//显示数据点的值
+            //this.chart1.ChartAreas["ChartArea1"].AxisX.LabelStyle.IsEndLabelVisible = true;//最后一个标签点显示
+            //chart1.Series["Series1"].AxisLabel =  Convert.ToString( YValue);//显示数据点的值
+           // chart1.Series[0].ToolTip = "Series1: #VALY "; 
+           // chart1.Series["Series1"].ToolTip = "YValue;Series1";
+            //chart1.Series["Series2"].ToolTip = "YValue;Series1";
+           // chart1.Series["Series3"].ToolTip = "YValue;Series1";
+            //chart1.Series["Series4"].ToolTip = "YValue;Series1";
+           // chart1.Series["Series5"].ToolTip = "YValue;Series1";
+        }
+        bool AllowCursorYMove = true; //点击鼠标禁止移动
+        private void chart1_Click_1(object sender, EventArgs e)
+        {
+            if(AllowCursorYMove)
+                AllowCursorYMove = false; //点击鼠标禁止移动
+            else
+                AllowCursorYMove = true; //点击鼠标禁止移动
+        }
+
+        private void chart1_KeyDown(object sender, KeyEventArgs e)
+        {
+
+        }
+        public class ObjectUtil
+        {
+            /// <summary>
+            /// 获取某个对象中的属性值
+            /// </summary>
+            /// <param name="info"></param>
+            /// <param name="field"></param>
+            /// <returns></returns>
+            public static object GetPropertyValue(object info, string field)
+            {
+                if (info == null) 
+                    return null;
+                Type t = info.GetType();
+                IEnumerable<System.Reflection.PropertyInfo> property = from pi in t.GetProperties() where pi.Name.ToLower() == field.ToLower() select pi;
+                return property.First().GetValue(info, null);
+            }
+        }
+        private void chart1_MouseMove(object sender, MouseEventArgs e)
+        {
+
+            chart1.Series["Series15"].IsValueShownAsLabel = false;//显示数据点的值
+                                                                  // chart1.Series["Series15"].ChartArea.a
+          //  this.chart1.ChartAreas["ChartArea1"].AxisX.LabelStyle.IsEndLabelVisible = true;//最后一个标签点显示
+
+            // chart1.Series["Series15"].IsValueShownAsLabel = true;//显示数据点的值
+            // chart1.Series["Series15"].ChartArea.a
+            // this.chart1.ChartAreas["ChartArea1"].AxisX.LabelStyle.IsEndLabelVisible = true;//最后一个标签点显示
+            //获取鼠标对应坐标值的方法：
+            //textBox1.Text = chart1.Series.GetHorizAxis.CalcPosPoint(tempx).ToString();
+            // textBox2.Text = chart1.GetVertAxis.CalcPosPoint(tempy).ToString();
+            try
+            {
+                HitTestResult Result = new HitTestResult();
+                Result = chart1.HitTest(e.X, e.Y);
+                if (Result.Series != null && Result.Object != null)
+                {
+                    // 获取当前焦点x轴的值
+                    string xValue = ObjectUtil.GetPropertyValue(Result.Object, "AxisLabel").ToString();
+                    // 获取当前焦点所属区域名称
+                    string areaName = ObjectUtil.GetPropertyValue(Result.Object, "LegendText").ToString();
+                    // 获取当前焦点y轴的值
+                    double yValue = Result.Series.Points[Result.PointIndex].YValues[0];
+
+                    // 鼠标经过时label显示
+                    skinLabel4.Visible = true;
+                    skinLabel4.Text = areaName + "：" + yValue;//"时间：" + xValue + "\n" + 
+                    skinLabel4.Location = new Point(e.X, e.Y - 20);
+                }
+                else
+                {
+                    // 鼠标离开时label隐藏
+                    skinLabel4.Visible = false;
+                }
+            }
+            catch (Exception)
+            {
+                // 鼠标离开时label隐藏
+                skinLabel4.Visible = false;
+            }
+        }
+
+        private void 设置_Click(object sender, EventArgs e)
+        {
+
+            //Form serialForm = new Form2();//实体化一个Form类
+            // this.ShowInTaskbar = true;
+
+            if (serialForm == null || serialForm.IsDisposed)
+            {
+                serialForm = new Form2();
+            }
+            // serialForm.MdiParent = this; //建立父子关系
+
+            serialForm.Show(); //显示子窗口
+            SerialDataReceivedEvent();
+            serialForm.Focus();  //子窗口获得焦点
+            serialForm.ShowInTaskbar = true;
+        }
+
+        private void toolStripButton3_Click(object sender, EventArgs e)
+        {
+            System.Diagnostics.Process.Start("calc.exe");
+        }
+
+        private void button32_Click(object sender, EventArgs e)
+        {
+            if (chart1.Series["Series8"].Enabled == true)
+                chart1.Series["Series8"].Enabled = false;
+            else
+                chart1.Series["Series8"].Enabled = true;
+        }
+
+        private void chart1_CursorPositionChanged(object sender, CursorEventArgs e)
+        {
+
+            //chart1.Series["Series8"].IsValueShownAsLabel = true;//显示数据点的值
         }
     }
 }
